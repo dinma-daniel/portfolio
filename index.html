@@ -2710,7 +2710,7 @@ const PROJECTS = [
 
 const EXPERIENCE = {
   focus: [
-    { html: 'Co-founding <em><b>Streamatic</b></em> as CTO — a physical intelligence platform for safety &amp; operational excellence (NVIDIA Inception).' },
+    { html: 'Co-founding <em><b>Streamatic</b></em> as CTO — a physical intelligence company for safety &amp; operational excellence.' },
     { html: 'Shipping customer-facing Next.js dashboards: multi-site view and a video wall with KVS HLS timeline.' },
     { html: 'Leading hardware integration across cameras, Zigbee sensor networks, and LoRaWAN gateways.' },
   ],
@@ -2723,9 +2723,9 @@ const EXPERIENCE = {
       dates: '2025 — Present',
       duration: '1 yr +',
       location: 'Remote',
-      description: 'Co-founding a physical intelligence platform for safety and operational excellence — NVIDIA Inception member.',
+      description: 'Co-founding a physical intelligence company for safety and operational excellence.',
       highlights: [
-        'Co-founded Streamatic to build a physical intelligence platform serving African and MENA markets.',
+        'Co-founded Streamatic to build a physical intelligence company serving African and MENA markets.',
         'Designed and shipped customer-facing web apps in Next.js and React — a multi-site dashboard and a video wall with KVS HLS timeline.',
         'Redesigned onboarding from 7 blocking steps to 4 by merging company profile + site creation and auto-generating default Department / Device Group entities.',
         'Led hardware integration across cameras, Zigbee sensor networks and LoRaWAN gateways; stood up MQTT-based device firmware standards for vendor-neutral deployments.',
@@ -2750,17 +2750,16 @@ const EXPERIENCE = {
     {
       role: 'Front-End Engineer',
       company: 'B.Grimm',
-      type: 'Full-time',
+      type: '',
       current: false,
       dates: '2022 — 2024',
-      duration: '2 yrs',
+      duration: '',
       location: 'Onsite',
-      description: 'Designed and shipped real-time dashboards tracking KPIs and project metrics across multiple departments.',
+      description: '',
       highlights: [
-        'Built real-time dashboards in Web2py and JavaScript to track KPIs and project metrics across departments.',
-        'Cut page load times 30% through modular refactors and lazy loading — a further 40% on initial loads via targeted frontend performance work.',
-        'Led frontend redesigns that raised engagement and reduced support requests 20%.',
-        'Translated Figma prototypes into pixel-perfect responsive pages and built reusable Tailwind CSS components folded into the company design system.',
+        'Designed and shipped real-time ERP system in Web2py and JavaScript to track KPIs and project metrics across multiple departments.',
+        'Led front end redesigns that improved the visualization and interface interactivity.',
+        'Translated Figma prototypes into pixel-perfect responsive pages and built reusable components folded into the company design system.',
       ],
     },
     {
@@ -3099,7 +3098,7 @@ function buildAbout(c, win) {
       <div class="about-focus">
         <div class="head">Current Focus</div>
         <ul>
-          <li>Co-founding <em><b>Streamatic</b></em> as CTO — a physical intelligence platform (NVIDIA Inception).</li>
+          <li>Co-founding <em><b>Streamatic</b></em> as CTO — a physical intelligence company for safety and operational excellence.</li>
           <li>Shipping customer-facing Next.js dashboards and leading hardware integrations.</li>
           <li>Carrying an M.Sc. in Data Science from <em><b>Harbour.Space University</b></em>.</li>
         </ul>
@@ -3139,12 +3138,12 @@ function buildExperience(c) {
               <div class="exp-card">
                 <div class="row1">
                   <span class="role">${t.role}</span>
-                  <span class="where"><em>${t.company}</em> · ${t.type}</span>
+                  <span class="where"><em>${t.company}</em>${t.type ? ` · ${t.type}` : ''}</span>
                   ${t.current ? '<span class="badge-current">Current</span>' : ''}
                 </div>
-                <div class="row2">${t.dates} · ${t.duration}</div>
+                <div class="row2">${t.dates}${t.duration ? ` · ${t.duration}` : ''}</div>
                 ${t.location ? `<div class="loc">${t.location}</div>` : ''}
-                <div class="desc">${t.description}</div>
+                ${t.description ? `<div class="desc">${t.description}</div>` : ''}
                 ${t.highlights && t.highlights.length ? `
                   <ul class="highlights">
                     ${t.highlights.map(h => `<li>${h}</li>`).join('')}
@@ -3819,7 +3818,7 @@ I build careful, well-paced digital products. I care about typography,
 quiet interactions, and software that ages well.
 
 Currently:
-  · Co-founder & CTO at Streamatic — a physical intelligence platform (NVIDIA Inception).
+  · Co-founder & CTO at Streamatic — a physical intelligence company for safety and operational excellence.
   · Shipping customer-facing Next.js dashboards and leading hardware integrations.
   · M.Sc. Data Science — Harbour.Space University.`,
   contact: `name:      Okonicha Dinma — Dunebari
