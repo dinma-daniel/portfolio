@@ -740,7 +740,8 @@ p.body {
   overflow: hidden;
   background: var(--win-bg-2);
 }
-.pd-slide-frame img {
+.pd-slide-frame img,
+.pd-slide-frame video {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -1749,7 +1750,8 @@ p.body {
   padding: 14px;
   min-height: 0;
 }
-.sv-stage img {
+.sv-stage img,
+.sv-stage video {
   width: 100%;
   height: 100%;
   min-width: 0;
@@ -2444,6 +2446,32 @@ const FS = {
 };
 
 const PROJECTS = [
+  {
+    id: 'streamatic', name: 'Streamatic', tag: 'physical · intelligence',
+    color: '#0B1730', fg: '#F4EAD5',
+    year: '2025 — Present', role: 'Software Developer', timeline: '2025 — Present', team: 'Remote team',
+    meta: 'SOFTWARE DEVELOPER • 2025 — PRESENT',
+    stack: 'Next.js · React · TypeScript · AWS IoT Core',
+    img: 'pictures/streamatic/poster.jpg',
+    visitUrl: 'https://www.streamatic.co/',
+    blurb: 'Physical intelligence for safety and operational excellence — a multi-tenant platform that turns camera and sensor feeds into real-time alerts and searchable insight for businesses in African and MENA markets.',
+    techStack: ['Next.js', 'React', 'TypeScript', 'AWS KVS / HLS', 'AWS IoT Core', 'MQTT', 'Zigbee', 'LoRaWAN'],
+    tasks: ['Customer-facing Web Apps', 'Onboarding Redesign', 'Hardware Integration', 'Firmware Standards', 'Product Design'],
+    metrics: [
+      { k: 'Onboarding', v: '7 → 4 steps' },
+      { k: 'Markets', v: 'Africa · MENA' },
+      { k: 'Devices', v: 'Video · IoT' },
+      { k: 'Deployment', v: 'Edge to cloud' },
+    ],
+    sections: [
+      { h: 'Origin',   p: 'Cameras are everywhere, and Streamatic puts them to work. The platform watches for events like restricted-zone entry and vehicle dwell, reads license plates, and lets teams search across sites in plain language — all from one view, built for environments with limited connectivity.' },
+      { h: 'Approach', p: 'Gateways at the edge manage cameras, capture frames and stream video, coordinating with the cloud over MQTT through AWS IoT Core rather than talking to the API directly. Cloud services handle frame analysis, model inference and AI agents, then route alerts back to the customer portal and messaging channels.' },
+      { h: 'My Part',  p: 'I design and ship the customer-facing web apps in Next.js and React, including a multi-site dashboard and a video wall with a KVS HLS timeline. I redesigned onboarding from 7 blocking steps to 4 by combining company profile and site creation and auto-generating default Department and Device Group entities. I also facilitate hardware integration across cameras, Zigbee sensor networks and LoRaWAN gateways, and established MQTT-based firmware standards for vendor-neutral deployments.' },
+    ],
+    images: [
+      'pictures/streamatic/Product-demo-final-v2-converted.mp4',
+    ],
+  },
   {
     id: 'demahub', name: 'Demahub', tag: 'deals · marketplace',
     color: '#1B1B1B', fg: '#F4EAD5',
@@ -3290,6 +3318,14 @@ function buildProjects(c) {
   });
 }
 
+/* Slides can be images or videos. Videos download only when played. */
+const isVideoSrc = src => /\.(mp4|webm)$/i.test(src);
+function slideMedia(src, p, i) {
+  return isVideoSrc(src)
+    ? `<video src="${src}" poster="${p.img}" controls playsinline preload="none" aria-label="${p.name} product demo"></video>`
+    : `<img src="${src}" alt="${p.name} slide ${i+1}" data-fb="${p.name}" />`;
+}
+
 function buildProjectDetail(c, win) {
   const p = PROJECTS.find(pr => pr.id === win.payload);
   if (!p) { c.innerHTML = '<div class="pad">Project not found.</div>'; return; }
@@ -3365,10 +3401,10 @@ function buildProjectDetail(c, win) {
             ? images.map((src, i) => `
               <div class="pd-slide">
                 <div class="pd-slide-frame" style="background:${p.color};">
-                  <img src="${src}" alt="${p.name} slide ${i+1}" data-fb="${p.name}" />
+                  ${slideMedia(src, p, i)}
                 </div>
                 <div class="pd-slide-cap">
-                  <span>Slide ${String(i+1).padStart(2,'0')} · Image</span>
+                  <span>Slide ${String(i+1).padStart(2,'0')} · ${isVideoSrc(src) ? 'Video' : 'Image'}</span>
                   <span>${i+1} / ${images.length}</span>
                 </div>
               </div>
@@ -3395,7 +3431,12 @@ function buildProjectDetail(c, win) {
   });
   // Click a slide to open it in a draggable Slide window at that index
   c.querySelectorAll('.pd-slide').forEach((slide, idx) => {
-    slide.addEventListener('click', () => WM.open('slide-viewer', `${p.id}:${idx}`));
+    slide.addEventListener('click', (e) => {
+      if (e.target.tagName === 'VIDEO') return; // let the player's controls work in place
+      const video = slide.querySelector('video');
+      if (video) video.pause();
+      WM.open('slide-viewer', `${p.id}:${idx}`);
+    });
   });
 }
 
@@ -3421,7 +3462,7 @@ function buildSlideViewer(c, win) {
     c.innerHTML = `
       <div class="sv-wrap">
         <div class="sv-stage" style="background:${p.color};">
-          <img src="${images[idx]}" alt="${p.name} slide ${idx+1}" data-fb="${p.name}" />
+          ${slideMedia(images[idx], p, idx)}
         </div>
         <div class="sv-bar">
           <button class="sv-nav sv-prev" ${idx === 0 ? 'disabled' : ''}>
