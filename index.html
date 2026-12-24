@@ -1315,6 +1315,12 @@
         display: block;
         border: 0;
       }
+      /* Tall videos must not stretch past the frame, or their controls get cut off. */
+      .pd-slide-frame { position: relative; }
+      .pd-slide-frame video {
+        position: absolute;
+        inset: 0;
+      }
       .pd-slide-cap {
         padding: 8px 14px;
         font-family: var(--font-mono);
@@ -4302,6 +4308,70 @@
           ],
         },
         {
+          id: "schoolplanner",
+          name: "School Planner",
+          tag: "ai · university applications",
+          color: "#F4F0DF",
+          fg: "#1B1B14",
+          year: "2026",
+          role: "Full-Stack Developer",
+          timeline: "2026",
+          team: "Solo",
+          meta: "FULL-STACK DEVELOPER • 2026",
+          stack: "Next.js · React · TypeScript · LLMs",
+          img: "pictures/schoolplanner/home.jpg",
+          visitUrl: "https://school-manager-mu-sandy.vercel.app/",
+          blurb:
+            "One link in, the whole application out. Paste a university link and School Planner pulls the steps, deadlines, entry requirements, fees and scholarships into one plain-language brief.",
+          techStack: [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "LLM extraction",
+            "Zod",
+            "Server-Sent Events",
+            "Playwright",
+            "Vercel",
+          ],
+          tasks: [
+            "Product Design",
+            "Full-stack Development",
+            "AI Extraction",
+            "Web Scraping",
+          ],
+          refs: [
+            {
+              name: "Source code on GitHub",
+              href: "https://github.com/dinma-daniel/School-Manager",
+            },
+          ],
+          metrics: [
+            { k: "Found at UW", v: "506 programmes" },
+            { k: "Sign-up", v: "None" },
+            { k: "Saved data", v: "In your browser" },
+          ],
+          sections: [
+            {
+              h: "Origin",
+              p: "Applying to one university can mean twenty open tabs: deadlines on one page, fees on another, scholarships four clicks deep. School Planner puts all of it in one place.",
+            },
+            {
+              h: "Approach",
+              p: "Paste a link and it finds the school's programmes, so you can filter and pick the ones you want. It then reads the relevant pages and writes a brief for each. It is told never to invent a date or a fee: anything missing is listed under “Still to check yourself”, and costly details go under “Easy to miss”.",
+            },
+            {
+              h: "Outcome",
+              p: "A live, free app. Applicants can compare schools, drag each application across a board from Considering to Offer, and add every deadline to their own calendar.",
+            },
+          ],
+          images: [
+            "pictures/schoolplanner/demo.mp4",
+            "pictures/schoolplanner/brief.jpg",
+            "pictures/schoolplanner/board.jpg",
+            "pictures/schoolplanner/calendar.jpg",
+          ],
+        },
+        {
           id: "demahub",
           name: "Demahub",
           tag: "deals · marketplace",
@@ -5601,7 +5671,7 @@
         });
       }
 
-      /* Slides can be images, video files or YouTube links. Videos download only when played. */
+      /* Slides can be images, video files or YouTube links. Only a video's details load up front (so full screen works before play); the rest streams when played. */
       const youTubeId = (src) =>
         (String(src).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/) || [])[1];
       const isVideoSrc = (src) => /\.(mp4|webm)$/i.test(src) || !!youTubeId(src);
@@ -5610,7 +5680,7 @@
         if (yt)
           return `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${p.name} video ${i + 1}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
         return isVideoSrc(src)
-          ? `<video src="${src}" poster="${p.img}" controls playsinline preload="none" aria-label="${p.name} product demo"></video>`
+          ? `<video src="${src}" poster="${p.img}" controls playsinline preload="metadata" aria-label="${p.name} product demo"></video>`
           : `<img src="${src}" alt="${p.name} slide ${i + 1}" data-fb="${p.name}" />`;
       }
       /* Thumbnail image for a slide: YouTube's own still, the poster for a video file, or the image itself. */
